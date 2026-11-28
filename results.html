@@ -8,7 +8,7 @@
     content="width=device-width, initial-scale=1.0"
   >
 
-  <title>Результаты - День 1 - IDEAL BRO</title>
+  <title>Результаты - День 2 - IDEAL BRO</title>
 
   <style>
 @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;700;900&family=Caveat:wght@600&display=swap");
@@ -2337,7 +2337,7 @@ textarea {
     }
 
     /* =========================
-       ИГРЫ
+       ИГРЫ / ЭТАПЫ
     ========================= */
 
     .games-grid {
@@ -2588,7 +2588,7 @@ textarea {
       min-height: 430px;
       text-align: center;
     }
-    
+
     .locked-panel.active {
       display: grid;
       place-items: center;
@@ -2660,6 +2660,7 @@ textarea {
       letter-spacing: 0.13em;
       text-transform: uppercase;
     }
+
     .results-table th:nth-child(1),
     .results-table td:nth-child(1),
     .results-table th:nth-child(3),
@@ -2672,12 +2673,6 @@ textarea {
     .results-table td:nth-child(6) {
       text-align: center;
     }
-
-  
-
-    /* =========================
-       АДАПТИВ
-    ========================= */
 
     @media (max-width: 940px) {
       .games-grid {
@@ -2740,6 +2735,11 @@ textarea {
       }
     }
     @media (max-width: 760px) {
+      /*
+        На телефоне таблица превращается
+        в отдельные карточки участников.
+      */
+    
       .results-table-wrapper {
         overflow: visible;
         border: 0;
@@ -2772,6 +2772,7 @@ textarea {
     
       .results-table tbody tr {
         position: relative;
+    
         padding: 15px 16px;
     
         border: 1px solid rgba(21, 18, 13, 0.17);
@@ -2793,6 +2794,7 @@ textarea {
         gap: 16px;
     
         padding: 7px 0;
+    
         border: 0;
     
         text-align: right;
@@ -2815,12 +2817,18 @@ textarea {
         text-transform: uppercase;
       }
     
+      /*
+        Место и участник выводятся
+        одной верхней строкой карточки.
+      */
+    
       .results-table .place-cell {
         position: absolute;
         top: 17px;
         left: 16px;
     
         width: auto;
+    
         padding: 0;
     
         color: #a15e19;
@@ -2839,7 +2847,11 @@ textarea {
     
         min-width: 0;
         margin: 0 0 9px;
-        padding: 0 0 14px 60px;
+        padding:
+          0
+          0
+          14px
+          47px;
     
         border-bottom: 1px solid rgba(21, 18, 13, 0.14);
     
@@ -2876,6 +2888,11 @@ textarea {
         color: #9d927f;
       }
     
+      /*
+        Уменьшаем шапку светлой панели,
+        чтобы она не занимала пол-экрана.
+      */
+    
       .panel-heading {
         margin-bottom: 22px;
         padding-bottom: 20px;
@@ -2888,6 +2905,7 @@ textarea {
       .panel-stamp {
         margin-top: 18px;
         padding: 8px 12px;
+    
         font-size: 12px;
       }
     }
@@ -2960,11 +2978,13 @@ textarea {
     .achievement-item.done .achievement-mark { background: #60734a; border-color: #60734a; color: #fff8e8; }
     .achievement-item.unknown .achievement-mark { border-style: dashed; }
     .achievement-legacy-note { padding: 0 16px; margin: 8px 0 0; color: #7a684c; font-size: 11px; line-height: 1.5; }
-    @media (max-width: 980px) { .day2-achievement-pairs { grid-template-columns: 1fr; } .achievement-groups { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+    @media (max-width: 980px) { .day2-achievement-pairs { grid-template-columns: 1fr; } .achievement-groups { grid-template-columns: repeat(2,minmax(0,1fr)); } }
     @media (max-width: 620px) { .day2-achievement-pairs { padding: 12px; } .achievement-groups { grid-template-columns: 1fr; } .achievement-item { font-size: 12px; } }
 
 
 .day2-live-status { margin:0; padding:14px 20px; border-bottom:1px solid rgba(21,18,13,.14); color:#65563c; background:rgba(215,144,47,.08); font-size:12px; line-height:1.65; }
+
+.day2-score-breakdown { color:#6b603f; font-size:11px; line-height:1.5; }
 </style>
 </head>
 
@@ -2998,12 +3018,10 @@ textarea {
       
       <a href="feedback.html">ФИДБЕК</a>
     </nav>
-
   </header>
 
   <main class="day-results-page">
     <div class="day-results-shell">
-
       <section class="results-protocol">
         <div class="results-protocol-head">
           <span>
@@ -3011,7 +3029,7 @@ textarea {
           </span>
 
           <strong>
-            Доступ: частичный
+            Доступ: расширен
           </strong>
         </div>
 
@@ -3021,10 +3039,10 @@ textarea {
           aria-label="Разделы результатов"
         >
           <button
-            class="results-tab active"
+            class="results-tab"
             type="button"
             role="tab"
-            aria-selected="true"
+            aria-selected="false"
             data-tab="overall"
           >
             Общий зачёт
@@ -3041,10 +3059,10 @@ textarea {
           </button>
 
           <button
-            class="results-tab"
+            class="results-tab active"
             type="button"
             role="tab"
-            aria-selected="false"
+            aria-selected="true"
             data-tab="day2"
           >
             День 2
@@ -3064,22 +3082,21 @@ textarea {
         <!-- ОБЩИЙ ЗАЧЁТ -->
 
         <section
-          class="results-panel active"
+          class="results-panel"
           id="panel-overall"
           role="tabpanel"
           data-panel="overall"
+          hidden
         >
           <header class="panel-heading">
             <div>
-              
-
               <h2>
                 Общий зачёт
               </h2>
             </div>
 
             <div class="panel-stamp">
-              День 01<br>
+              День 02<br>
               учтён
             </div>
           </header>
@@ -3090,10 +3107,10 @@ textarea {
                 <tr>
                   <th>Место</th>
                   <th>Участник</th>
-                  <th>     День 1</th>
-                  <th>     День 2</th>
-                  <th>     День 3</th>
-                  <th>     Всего</th>
+                  <th>День 1</th>
+                  <th>День 2</th>
+                  <th>День 3</th>
+                  <th>Всего</th>
                 </tr>
               </thead>
 
@@ -3138,7 +3155,7 @@ textarea {
                   <th>Alias</th>
                   <th>The Past Within</th>
                   <th>Fart Together</th>
-                  <th>     Итого</th>
+                  <th>Итого</th>
                 </tr>
               </thead>
 
@@ -3148,7 +3165,7 @@ textarea {
 
           <div
             class="games-grid"
-            id="gamesGrid"
+            id="gamesGridDay1"
           ></div>
 
           <p class="results-rules-link-row"><a class="results-rules-link" href="rules.html#day1" aria-label="Правила первого дня">Правила дня <span aria-hidden="true">→</span></a></p>
@@ -3157,35 +3174,35 @@ textarea {
         <!-- ДЕНЬ 2 -->
 
         <section
-          class="results-panel locked-panel"
+          class="results-panel active"
           id="panel-day2"
           role="tabpanel"
           data-panel="day2"
-          hidden
         >
-          <div class="locked-content">
-            <div class="locked-mark">
-              ◈
+          <header class="panel-heading">
+            <div>
+              <small>
+                Игровой протокол 02
+              </small>
+
+              <h2>
+                Результаты дня
+              </h2>
             </div>
 
-            <small>
-              PROTOCOL // CLASSIFIED
-            </small>
-
-            <h2>
-              День 02 засекречен
-            </h2>
-
-            <p>
-              Информация об этом этапе будет раскрыта
-              после завершения второго игрового дня.
-            </p>
-
-            <div class="locked-status">
-              <span class="status-dot"></span>
-              Ожидание новых данных
+            <div class="panel-stamp">
+              Этап<br>
+              завершён
             </div>
-          </div>
+          </header>
+
+          <div
+            class="games-grid"
+            id="gamesGridDay2"
+            style="grid-template-columns: minmax(0, 1fr);"
+          ></div>
+
+          <p class="results-rules-link-row"><a class="results-rules-link" href="rules.html#day2" aria-label="Правила второго дня">Правила дня <span aria-hidden="true">→</span></a></p>
         </section>
 
         <!-- ДЕНЬ 3 -->
@@ -3230,7 +3247,6 @@ textarea {
     <b>
       IDEAL BRO
     </b>
-
   </footer>
 
   <script id="ideal-bro-event-data" type="application/json">
@@ -3244,7 +3260,7 @@ textarea {
     "Serzh",
     "sad_moustache"
   ],
-  "stage": 3,
+  "stage": 4,
   "day1": {
     "alias": [
       {
@@ -3325,74 +3341,73 @@ textarea {
   "day2": [
     {
       "players": [
-        null,
-        null
+        "JustDavidCool",
+        "HappyZerG"
       ],
-      "place": null,
-      "achievements": 0,
+      "achievements": 3,
       "achievementChecks": {
         "gambleQuota": false,
+        "gambleBasketball": true,
         "gambleBingBong": false,
-        "cupheadIsland2": false,
-        "cupheadBossesB": false,
-        "whiskGold": false,
-        "whiskCats": false
-      }
+        "whiskGold": true,
+        "whiskDiamond": false,
+        "whiskCats": true
+      },
+      "place": 2
     },
     {
       "players": [
-        null,
-        null
+        "Serzh",
+        "aLySQuE"
       ],
-      "place": null,
-      "achievements": 0,
+      "achievements": 4,
       "achievementChecks": {
         "gambleQuota": false,
-        "gambleBingBong": false,
-        "cupheadIsland2": false,
-        "cupheadBossesB": false,
-        "whiskGold": false,
-        "whiskCats": false
-      }
+        "gambleBasketball": true,
+        "gambleBingBong": true,
+        "whiskGold": true,
+        "whiskDiamond": false,
+        "whiskCats": true
+      },
+      "place": 1
     },
     {
       "players": [
-        null,
-        null
+        "LaMoonkin",
+        "sad_moustache"
       ],
-      "place": null,
-      "achievements": 0,
+      "achievements": 3,
       "achievementChecks": {
         "gambleQuota": false,
+        "gambleBasketball": true,
         "gambleBingBong": false,
-        "cupheadIsland2": false,
-        "cupheadBossesB": false,
-        "whiskGold": false,
-        "whiskCats": false
-      }
+        "whiskGold": true,
+        "whiskDiamond": false,
+        "whiskCats": true
+      },
+      "place": 3
     }
   ],
-  "day2Finalized": false
+  "day2Finalized": true
 }
 </script>
   <script>
     // Данные меняются в локальной странице results-editor.html или в JSON-блоке выше.
     const EVENT_DATA = JSON.parse(document.getElementById('ideal-bro-event-data').textContent);
-    const RESULTS_DATA = buildDay1Data();
-    
+    const DAY1_DATA = buildDay1Data();
+    const DAY2_DATA = buildDay2Data();
+    const DAY1_SCORING = null;
 
     const DAY2_ACHIEVEMENT_GROUPS = [
-      { title: "Gamble with your friends", icon: "🎰", tasks: [
-        { id: "gambleQuota", text: "Завершить квоту на сумму больше 500 000 $." },
+      { title: "Gamble With Your Friends", icon: "🎰", tasks: [
+        { id: "gambleQuota", text: "Завершить квоту на сумму больше 500К $." },
+        { id: "gambleBasketball", text: "Закинуть голову напарника в баскетбольное кольцо." },
         { id: "gambleBingBong", text: "Найти и подержать в руках Бинг-Бонга (Бэнг-Бэнга)." }
       ] },
-      { title: "Cuphead", icon: "☕", tasks: [
-        { id: "cupheadIsland2", text: "Перейти на Чернильный остров II." },
-        { id: "cupheadBossesB", text: "Пройти всех боссов Чернильного острова I на оценку не ниже «B»." }
-      ] },
-      { title: "Whisk", icon: "🐱", tasks: [
-        { id: "whiskGold", text: "Пройти все уровни минимум на золотую медаль." },
-        { id: "whiskCats", text: "Спасти всех дополнительных котиков." }
+      { title: "Whisk Demo", icon: "🐱", tasks: [
+        { id: "whiskGold", text: "Пройти все уровни минимум на медаль Gold." },
+        { id: "whiskDiamond", text: "Пройти все уровни минимум на медаль Diamond." },
+        { id: "whiskCats", text: "Собрать всех котиков." }
       ] }
     ];
     const DAY2_ACHIEVEMENT_IDS = DAY2_ACHIEVEMENT_GROUPS.flatMap(group => group.tasks.map(task => task.id));
@@ -3410,31 +3425,46 @@ textarea {
     function upgradeAchievementChecklist(pair) {
       if (!pair.achievementChecks) {
         const count = resultNumber(pair.achievements);
-        // По старому количеству нельзя угадать, какие именно задания выполнены.
-        const flag = count === 6 ? true : count > 0 ? null : false;
+        // Старое количество могло включать задания, которых больше нет.
+        if (count > 0) pair.legacyAchievementCount = count;
+        const flag = count > 0 ? null : false;
         pair.achievementChecks = Object.fromEntries(DAY2_ACHIEVEMENT_IDS.map(id => [id, flag]));
+        if (count > 0) pair.achievements = null;
+      } else {
+        const old = pair.achievementChecks;
+        const changed = DAY2_ACHIEVEMENT_IDS.some(id => !Object.prototype.hasOwnProperty.call(old, id))
+          || Object.keys(old).some(id => !DAY2_ACHIEVEMENT_IDS.includes(id));
+        pair.achievementChecks = Object.fromEntries(DAY2_ACHIEVEMENT_IDS.map(id => [id,
+          Object.prototype.hasOwnProperty.call(old, id) ? old[id] : false
+        ]));
+        if (changed && !hasCompleteAchievementChecklist(pair)) {
+          const count = resultNumber(pair.achievements);
+          if (count > 0) pair.legacyAchievementCount = count;
+          pair.achievements = null;
+        }
       }
       if (hasCompleteAchievementChecklist(pair)) pair.achievements = achievementCount(pair);
       return pair;
     }
 
-    function renderDay2AchievementCards(sourceData, pointsByPlace) {
+    function renderDay2AchievementCards(sourceData, day2Scoring) {
       return sourceData.games.map(game => `
         <article class="game-card day2-checklist-card">
           <header class="game-card-header"><small>${escapeHtml(game.protocol)}</small><h3>${escapeHtml(game.title)}</h3></header>
-          <p class="day2-live-status">${day2ResultsAreFinal(EVENT_DATA) ? 'День завершён. Итоговые места и очки учтены.' : 'Идёт испытание. Достижения обновляются, места пока не определены. Очки будут начислены по итогам дня.'}</p>
+          <p class="day2-live-status">${day2ResultsAreFinal(EVENT_DATA) ? 'Испытание завершено. Учтены очки за достижения и бонусы за места: +2 за первое, +1 за второе.' : 'Идёт испытание. Основное время - 3 часа. Каждое достижение приносит по 1 очку каждому участнику пары. По итогам дня добавятся бонусы: +2 за первое место и +1 за второе.'}</p>
           <div class="day2-achievement-pairs">
-            ${game.pairs.slice().sort((a, b) => compareGamePairs(game, a, b, pointsByPlace)).map(pair => {
+            ${game.pairs.slice().sort((a, b) => compareGamePairs(game, a, b, day2Scoring)).map(pair => {
               const count = game.published ? achievementCount(pair) : null;
               const complete = game.published && hasCompleteAchievementChecklist(pair);
               return `<article class="achievement-pair-card">
                 <header class="achievement-pair-heading">
-                  <span class="pair-place" aria-label="${day2ResultsAreFinal(EVENT_DATA) ? 'Место пары' : 'Пара'}">${pairMarker(game, pair, pointsByPlace) ?? '?'}</span>
+                  <span class="pair-place" aria-label="${day2ResultsAreFinal(EVENT_DATA) ? 'Место пары' : 'Пара'}">${pairMarker(game, pair, day2Scoring) ?? '?'}</span>
                   <div class="pair-names"><span>${escapeHtml(pair.players[0])}</span><span>${escapeHtml(pair.players[1])}</span></div>
-                  <span class="pair-score">${pairPointsLabel(game, pair, pointsByPlace)}</span>
+                  <span class="pair-score">${pairPointsLabel(game, pair, day2Scoring)}</span>
                 </header>
                 <div class="achievement-pair-progress">
-                  <span class="pair-result">${escapeHtml(pairResultText(game, pair, pointsByPlace))}</span>
+                  <span class="pair-result">${escapeHtml(pairResultText(game, pair, day2Scoring))}</span>
+                  ${day2ResultsAreFinal(EVENT_DATA) ? `<span class="day2-score-breakdown">За достижения: ${count ?? '-'} · Бонус за место: +${day2PlacementBonus(pair)}</span>` : ''}
                   <progress max="6" ${count === null ? '' : `value="${count}"`} aria-label="Выполнено достижений">${count ?? '-'} из 6</progress>
                 </div>
                 ${count !== null && !complete ? '<p class="achievement-legacy-note">Количество известно; отметки по заданиям пока не внесены.</p>' : ''}
@@ -3465,17 +3495,22 @@ textarea {
         && new Set(places).size === 3;
     }
 
+    function day2PlacementBonus(pair) {
+      const data = typeof EVENT_DATA !== 'undefined' ? EVENT_DATA : typeof state !== 'undefined' ? state : null;
+      if (!day2ResultsAreFinal(data)) return 0;
+      return pair.place === 1 ? 2 : pair.place === 2 ? 1 : 0;
+    }
+
     function resultNumber(value) {
       if (value === null || value === undefined || typeof value === "boolean" || String(value).trim() === "") return null;
       const number = Number(String(value).trim().replace(",", "."));
       return Number.isFinite(number) && number >= 0 ? number : null;
     }
 
-    function getGamePoints(game, pair, pointsByPlace = null) {
-      if (pointsByPlace) {
-        const data = typeof EVENT_DATA !== 'undefined' ? EVENT_DATA : typeof state !== 'undefined' ? state : null;
-        if (data && !day2ResultsAreFinal(data)) return null;
-        return pointsByPlace[pair.place] ?? null;
+    function getGamePoints(game, pair, day2Scoring = null) {
+      if (day2Scoring || game.id === "choice") {
+        const count = achievementCount(pair);
+        return count === null ? null : count + day2PlacementBonus(pair);
       }
       if (game.id === "alias") {
         const words = resultNumber(pair.words);
@@ -3515,23 +3550,23 @@ textarea {
       return Number.isFinite(value) ? String(value) : "-";
     }
 
-    function compareGamePairs(game, a, b, pointsByPlace = null) {
+    function compareGamePairs(game, a, b, day2Scoring = null) {
       const data = typeof EVENT_DATA !== 'undefined' ? EVENT_DATA : typeof state !== 'undefined' ? state : null;
-      return pointsByPlace ? data && !day2ResultsAreFinal(data) ? 0 : a.place - b.place : compareScores(getGamePoints(game, a), getGamePoints(game, b));
+      return day2Scoring ? day2ResultsAreFinal(data) ? a.place - b.place : 0 : compareScores(getGamePoints(game, a), getGamePoints(game, b));
     }
 
-    function pairMarker(game, pair, pointsByPlace = null) {
+    function pairMarker(game, pair, day2Scoring = null) {
       const data = typeof EVENT_DATA !== 'undefined' ? EVENT_DATA : typeof state !== 'undefined' ? state : null;
-      return pointsByPlace ? data && !day2ResultsAreFinal(data) ? '•' : pair.place : getGamePoints(game, pair) === null ? "?" : "✓";
+      return day2Scoring ? day2ResultsAreFinal(data) ? pair.place : '•' : getGamePoints(game, pair) === null ? "?" : "✓";
     }
 
-    function pairPointsLabel(game, pair, pointsByPlace = null) {
-      const points = getGamePoints(game, pair, pointsByPlace);
+    function pairPointsLabel(game, pair, day2Scoring = null) {
+      const points = getGamePoints(game, pair, day2Scoring);
       return points === null ? "-" : `+${points}`;
     }
 
-    function pairResultText(game, pair, pointsByPlace = null) {
-      if (pointsByPlace) {
+    function pairResultText(game, pair, day2Scoring = null) {
+      if (day2Scoring) {
         const count = achievementCount(pair);
         return count === null ? "Выполнено достижений: -" : `Выполнено достижений: ${count} из 6`;
       }
@@ -3545,8 +3580,16 @@ textarea {
       return details.join("\n");
     }
 
+    
+    const DAY2_SCORING = true;
 
-    function calculateResults() { return calculatePublishedGames(RESULTS_DATA); }
+
+
+
+
+    function calculateCombinedResults() { return calculateEventCombinedResults(); }
+
+    function calculateDayOnlyResults(sourceData, day2Scoring) { return calculatePublishedGames(sourceData, day2Scoring); }
 
     function formatPlaceNumber(place) {
       return String(place);
@@ -3588,7 +3631,16 @@ textarea {
       return labels;
     }
 
-   function renderOverallTable(results) {
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function renderOverallTable(results) {
       const tableBody = document.getElementById(
         "overallTableBody"
       );
@@ -3619,14 +3671,14 @@ textarea {
               class="score-cell"
               data-label="День 1"
             >
-              ${formatScore(player.total)}
+              ${formatScore(player.day1Total)}
             </td>
     
             <td
-              class="score-cell future-score"
+              class="score-cell"
               data-label="День 2"
             >
-              -
+              ${formatScore(player.day2Total)}
             </td>
     
             <td
@@ -3706,9 +3758,10 @@ textarea {
         .join("");
     }
 
-    function renderGames(containerId = "gamesGrid", sourceData = RESULTS_DATA, pointsByPlace = null) {
-      if (pointsByPlace) {
-        document.getElementById(containerId).innerHTML = renderDay2AchievementCards(sourceData, pointsByPlace);
+
+    function renderGames(containerId, sourceData, day2Scoring = null) {
+      if (day2Scoring) {
+        document.getElementById(containerId).innerHTML = renderDay2AchievementCards(sourceData, day2Scoring);
         return;
       }
       document.getElementById(containerId).innerHTML = sourceData.games.map(game => `
@@ -3716,25 +3769,16 @@ textarea {
           <header class="game-card-header"><small>${escapeHtml(game.protocol)}</small><h3>${escapeHtml(game.title)}</h3></header>
           <ol class="game-pairs">
             ${game.pairs.map((pair, index) => game.published ? pair : ({ players: [`Участник ${index * 2 + 1}`, `Участник ${index * 2 + 2}`] }))
-              .sort((a, b) => compareGamePairs(game, a, b, pointsByPlace)).map(pair => `
+              .sort((a, b) => compareGamePairs(game, a, b, day2Scoring)).map(pair => `
               <li class="game-pair">
-                <span class="pair-place" aria-label="${pointsByPlace ? 'Место' : 'Результат'}">${pairMarker(game, pair, pointsByPlace) ?? '?'}</span>
+                <span class="pair-place" aria-label="${day2Scoring ? 'Место' : 'Результат'}">${pairMarker(game, pair, day2Scoring) ?? '?'}</span>
                 <div class="pair-names"><span>${escapeHtml(pair.players[0])}</span><span>${escapeHtml(pair.players[1])}</span>
-                  <span class="pair-result">${escapeHtml(game.published ? pairResultText(game, pair, pointsByPlace) : 'Результаты ещё не опубликованы')}</span>
+                  <span class="pair-result">${escapeHtml(game.published ? pairResultText(game, pair, day2Scoring) : 'Результаты ещё не опубликованы')}</span>
                 </div>
-                <span class="pair-score">${pairPointsLabel(game, pair, pointsByPlace)}</span>
+                <span class="pair-score">${pairPointsLabel(game, pair, day2Scoring)}</span>
               </li>`).join("")}
           </ol>
         </article>`).join("");
-    }
-
-    function escapeHtml(value) {
-      return String(value)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
     }
 
     function openTab(tabName, updateHash = true) {
@@ -3754,7 +3798,7 @@ textarea {
     }
 
     function initializeTabs() {
-      const allowed = ['overall', 'day1'];
+      const allowed = ['overall', 'day1', 'day2'];
       document.querySelectorAll('.results-tab').forEach(tab => {
         tab.disabled = !allowed.includes(tab.dataset.tab);
         if (tab.disabled) {
@@ -3768,11 +3812,29 @@ textarea {
     }
 
     function initializeResultsPage() {
-      const results = calculateResults();
-
-      renderOverallTable(results);
-      renderDay1Table(results);
-      renderGames();
+      const overallResults = calculateCombinedResults();
+    
+      const day1Results = calculateDayOnlyResults(
+        DAY1_DATA,
+        DAY1_SCORING
+      );
+    
+  
+      renderOverallTable(overallResults);
+      renderDay1Table(day1Results);
+    
+      renderGames(
+        "gamesGridDay1",
+        DAY1_DATA,
+        DAY1_SCORING
+      );
+    
+      renderGames(
+        "gamesGridDay2",
+        DAY2_DATA,
+        DAY2_SCORING
+      );
+    
       initializeTabs();
     }
 
@@ -3815,13 +3877,13 @@ textarea {
       };
     }
 
-    function calculatePublishedGames(sourceData, pointsByPlace = null) {
+    function calculatePublishedGames(sourceData, day2Scoring = null) {
       const games = sourceData.games.filter(game => game.published);
       const players = sourceData.players.map((name, originalIndex) => ({ name, originalIndex, games: {}, total: null }));
       for (const player of players) {
         for (const game of sourceData.games) {
           const pair = game.pairs.find(pair => pair.players.includes(player.name));
-          player.games[game.id] = game.published && pair ? getGamePoints(game, pair, pointsByPlace) : null;
+          player.games[game.id] = game.published && pair ? getGamePoints(game, pair, day2Scoring) : null;
         }
         player.total = games.length ? addScores(...games.map(game => player.games[game.id])) : null;
       }
@@ -3830,14 +3892,14 @@ textarea {
 
     function calculateEventCombinedResults() {
       const first = calculatePublishedGames(DAY1_DATA);
-      const second = new Map(calculatePublishedGames(DAY2_DATA, DAY2_POINTS_BY_PLACE).map(player => [player.name, player]));
+      const second = new Map(calculatePublishedGames(DAY2_DATA, DAY2_SCORING).map(player => [player.name, player]));
       return first.map(player => {
         const next = second.get(player.name);
         return {
           name: player.name, originalIndex: player.originalIndex,
           day1Games: player.games, day2Games: next.games,
           day1Total: player.total, day2Total: next.total,
-          total: EVENT_DATA.stage >= 4 && day2ResultsAreFinal(EVENT_DATA) ? addScores(player.total, next.total) : player.total
+          total: EVENT_DATA.stage >= 4 ? addScores(player.total, next.total) : player.total
         };
       }).sort((a, b) => compareScores(a.total, b.total) || a.originalIndex - b.originalIndex);
     }
